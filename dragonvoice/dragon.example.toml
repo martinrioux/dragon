@@ -1,0 +1,69 @@
+# Copy to dragon.toml (same folder you run `dragon` from) and edit.
+# Every key is optional; the full list with defaults is in src/dragonvoice/config.py.
+
+[rig]
+model = "v1"                 # which dragon: "v1" or "v2"
+port = "/dev/ttyUSB0"        # the dragon's controller (or "socket://localhost:7777" for the simulator)
+# Dragon v1, after `dragon calibrate`: flip an axis with a negative gain, limit travel with a gain below 1.
+turn_gain = 1.0
+pitch_gain = 1.0
+lean_gain = 1.0
+jaw_closed = 0.0             # swap these two if the jaw works backwards
+jaw_open = 1.0
+
+[voice]
+model = "~/.local/share/dragonvoice/voices/fr_FR-tom-medium.onnx"
+speed = 1.0
+# sox effects that turn the voice into a dragon. [] = untouched voice.
+effects = ["pitch", "-350", "bass", "+4", "pad", "0", "0.25", "reverb", "35", "60", "40"]
+player = ["aplay", "-q"]     # or ["paplay"]
+audio_latency_ms = 80        # raise if the jaw moves before the sound, lower if it moves after
+jaw_lead_ms = 60
+
+[motion]
+energy = 1.0                 # 0.5 = calm dragon, 1.5 = agitated
+jaw_gain = 1.0
+sleep_after_s = 0            # e.g. 600 to doze off after 10 quiet minutes
+smoke_ms = 100               # pump time per puff (max 1000); 0 = never smoke
+
+[twitch]
+channel = ""                 # your channel name; empty = Twitch off
+read_all = false             # true = read every chat message
+say_command = "!dragon"
+ask_command = "!ask"
+user_cooldown_s = 20
+
+[llm]
+model = "claude-opus-5-5"
+effort = "low"
+language = "français"
+persona = "Tu es un vieux dragon animatronique grognon mais attachant, qui vit sur le bureau d'un streamer Twitch et commente ce que les spectateurs lui disent."
+
+[gamepad]
+enabled = true               # Xbox (or other) controller, picked up whenever it is connected
+deadzone = 0.15
+invert_y = false
+hold_s = 1.5                 # back to automatic head motion this long after releasing the sticks
+turn_range = 1.0             # lower to limit how far the sticks can move each axis
+pitch_range = 1.0
+lean_range = 0.8
+
+[gamepad.buttons]            # only the buttons you list are changed; see README for actions
+# a = "gesture:nod"
+# rs = "say:[happy] Bonjour tout le monde!"
+# guide = "event:follow user=Bob"
+
+[http]
+port = 0                     # e.g. 8765 to let other tools (Streamer.bot, scripts) trigger the dragon
+
+[templates]
+chat = "{user} dit: {message}"
+ask = "{user} demande: {message}"
+follow = "[happy] Merci {user} pour le follow!"
+sub = "[happy] {user} vient de s'abonner! [roar]"
+raid = "[roar] Un raid de {user}! Bienvenue à tous!"
+# add your own:  bits = "[happy] {user} donne {amount} bits! [laugh]"
+
+[sounds]
+# roar = "/path/to/growl.wav"      # default: the growl shipped in src/dragonvoice/media/
+laugh = "say:Ha! Ha! Ha! Ha! Ha!"
