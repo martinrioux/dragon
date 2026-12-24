@@ -1,0 +1,59 @@
+{
+  "name": "Starry night",
+  "kind": "scene",
+  "transition": 6,
+  "lights": {
+    "all": {
+      "color": "#1a2a66",
+      "level": 0.25
+    },
+    "players": {
+      "color": "#4a5fb0",
+      "level": 0.35
+    }
+  },
+  "effects": [
+    {
+      "type": "sparkle",
+      "target": "room",
+      "color": "#dfe6ff",
+      "amount": 0.5,
+      "speed": 0.15
+    }
+  ],
+  "screens": {
+    "tv": {
+      "color": "#050a1f",
+      "media": "",
+      "overlays": [
+        "stars"
+      ]
+    },
+    "projector": {
+      "color": "#000000",
+      "media": "",
+      "overlays": [
+        "stars"
+      ]
+    }
+  },
+  "sounds": [
+    {
+      "file": "builtin:wind",
+      "volume": 0.15,
+      "loop": true
+    }
+  ],
+  "smoke": [],
+  "infrared": [
+    "candles-on",
+    "candles-purple"
+  ],
+  "dragon": "",
+  "triggers": {
+    "voice": [
+      "la nuit tombe sur la forêt"
+    ],
+    "twitch": []
+  }
+}

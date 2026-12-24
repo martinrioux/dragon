@@ -1,0 +1,91 @@
+{
+  "name": "Storm",
+  "kind": "scene",
+  "transition": 4,
+  "lights": {
+    "all": {
+      "color": "#1c3f8f",
+      "level": 0.35
+    },
+    "room": {
+      "color": "#0d2466",
+      "level": 0.3
+    },
+    "gm": {
+      "color": "#3d63c9",
+      "level": 0.45
+    }
+  },
+  "effects": [
+    {
+      "type": "wave",
+      "target": "room",
+      "color": "#4f7bd9",
+      "amount": 0.4,
+      "speed": 0.3
+    },
+    {
+      "type": "sparkle",
+      "target": "strip",
+      "color": "#9cc4ff",
+      "amount": 0.6,
+      "speed": 0.7
+    },
+    {
+      "type": "lightning",
+      "target": "all",
+      "color": "#e8f0ff",
+      "amount": 1,
+      "speed": 0.6,
+      "thunder": true
+    }
+  ],
+  "screens": {
+    "tv": {
+      "color": "#0b1524",
+      "media": "",
+      "overlays": [
+        "rain",
+        "fog"
+      ]
+    },
+    "projector": {
+      "color": "#050a12",
+      "media": "",
+      "overlays": [
+        "rain"
+      ]
+    }
+  },
+  "sounds": [
+    {
+      "file": "builtin:rain",
+      "volume": 0.6,
+      "loop": true
+    },
+    {
+      "file": "builtin:wind",
+      "volume": 0.4,
+      "loop": true
+    }
+  ],
+  "smoke": [
+    {
+      "machine": "room",
+      "delay": 1,
+      "on": 3,
+      "off": 60
+    }
+  ],
+  "infrared": [
+    "candles-on",
+    "candles-blue"
+  ],
+  "dragon": "",
+  "triggers": {
+    "voice": [
+      "que l'orage commence"
+    ],
+    "twitch": []
+  }
+}

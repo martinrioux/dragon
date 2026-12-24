@@ -54,7 +54,7 @@ lean_range = 0.8
 # guide = "event:follow user=Bob"
 
 [http]
-port = 0                     # e.g. 8765 to let other tools (Streamer.bot, scripts) trigger the dragon
+port = 8765                  # lets the stage app (and other tools) trigger the dragon; 0 = off
 
 [templates]
 chat = "{user} dit: {message}"

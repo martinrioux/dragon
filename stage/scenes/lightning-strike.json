@@ -1,0 +1,29 @@
+{
+  "name": "Lightning strike",
+  "kind": "moment",
+  "transition": 0,
+  "duration": 2.5,
+  "lights": {},
+  "effects": [
+    {
+      "type": "lightning",
+      "target": "all",
+      "color": "#e8f0ff",
+      "amount": 1,
+      "speed": 0,
+      "thunder": true
+    }
+  ],
+  "screens": {},
+  "sounds": [],
+  "smoke": [],
+  "dragon": "",
+  "triggers": {
+    "voice": [
+      "la foudre frappe"
+    ],
+    "twitch": [
+      "reward:Éclair"
+    ]
+  }
+}

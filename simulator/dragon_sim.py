@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dragon v1 simulator: a stand-in for the ESP32 that draws the dragon instead of moving it.
 
-It listens on a TCP port and speaks exactly the serial protocol of v1_hardware/firmware/dragon_esp32/dragon_esp32.ino, with the
+It listens on a TCP port and speaks exactly the serial protocol of hardware/dragon_v1/firmware/dragon_esp32/dragon_esp32.ino, with the
 same pulse ranges, speed limits, link timeout, pump cap and flame fade. Point dragonvoice at it:
 
     python dragon_sim.py                 # opens the window, waits on localhost:7777
@@ -24,7 +24,7 @@ import time
 import numpy as np
 
 # ---------------------------------------------------------------------------
-# Firmware emulation. Keep in sync with v1_hardware/firmware/dragon_esp32/dragon_esp32.ino.
+# Firmware emulation. Keep in sync with hardware/dragon_v1/firmware/dragon_esp32/dragon_esp32.ino.
 # ---------------------------------------------------------------------------
 #            min    max  rest  speed (µs/s)
 CHANNELS = [
@@ -38,7 +38,7 @@ LINK_TIMEOUT_S = 2.5
 MAX_PUMP_MS = 1000
 FLAME_FADE_IN_S, FLAME_HOLD_S, FLAME_FADE_OUT_S = 0.2, 3.0, 0.5
 
-# Joint ranges from v1_hardware/bottango/twitch_dragon_v2_autosave4.btngo (degrees at full travel)
+# Joint ranges from hardware/dragon_v1/bottango/twitch_dragon_v2_autosave4.btngo (degrees at full travel)
 # The head sticks out of a vertical back plate: ROT_MOTOR turns a disc that rolls the whole
 # head; SM1/SM2 tilt it up/down (opposite) and turn it left/right (together).
 ROLL_DEG = 45      # ROT_JOINT -45..45

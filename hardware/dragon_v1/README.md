@@ -2,8 +2,8 @@
 
 A roll disc on a back plate (ROT_MOTOR), a two-servo differential neck joint (head up/down and left/right), a jaw,
 WS2812 LED eyes, flame LEDs in the mouth and a smoke pump, all driven by one ESP32.
-The software is the shared [`dragonvoice`](../dragonvoice/README.md) with `[rig] model = "v1"`;
-the [simulator](../simulator/README.md) stands in for this dragon when it is not plugged in.
+The software is the shared [`dragonvoice`](../../dragonvoice/README.md) with `[rig] model = "v1"`;
+the [simulator](../../simulator/README.md) stands in for this dragon when it is not plugged in.
 
 | Folder | What |
 |---|---|
@@ -30,7 +30,7 @@ The flame LEDs light up by themselves with each smoke puff and fade out 3 s late
 outputs 3.3 V logic: servos and most relay boards accept it, but a WS2812 strip powered at
 5 V may need a level shifter on its data line if the LEDs flicker.
 
-If you change pulse ranges or speeds here, update `CHANNELS` in `../simulator/dragon_sim.py` too.
+If you change pulse ranges or speeds here, update `CHANNELS` in `../../simulator/dragon_sim.py` too.
 
 ## Protocol (115200 baud, one command per line)
 

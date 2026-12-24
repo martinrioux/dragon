@@ -1,0 +1,56 @@
+{
+  "name": "Tavern",
+  "kind": "scene",
+  "transition": 3,
+  "lights": {
+    "all": {
+      "color": "#ff9a3c",
+      "level": 0.55
+    },
+    "gm": {
+      "color": "#ffb765",
+      "level": 0.7
+    },
+    "room": {
+      "color": "#ff7a1f",
+      "level": 0.4
+    }
+  },
+  "effects": [
+    {
+      "type": "flicker",
+      "target": "all",
+      "color": "#ffffff",
+      "amount": 0.35,
+      "speed": 0.4
+    }
+  ],
+  "screens": {
+    "tv": {
+      "color": "#3a2010",
+      "media": "",
+      "overlays": [
+        "embers"
+      ]
+    }
+  },
+  "sounds": [
+    {
+      "file": "builtin:fire",
+      "volume": 0.5,
+      "loop": true
+    }
+  ],
+  "smoke": [],
+  "infrared": [
+    "candles-on",
+    "candles-orange"
+  ],
+  "dragon": "",
+  "triggers": {
+    "voice": [
+      "bienvenue à la taverne"
+    ],
+    "twitch": []
+  }
+}

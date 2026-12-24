@@ -1,0 +1,275 @@
+# Copy to stage.toml (same folder) and edit. Without a stage.toml, `stage run` uses this file as a demo:
+# nothing is connected, and the scene builder shows what the lights would do.
+# Every key with its default is in src/dragonstage/config.py.
+
+screens = ["tv", "projector"]    # pages to open full screen: http://localhost:8800/screen/tv ...
+
+[http]
+host = "127.0.0.1"               # "0.0.0.0" to use the builder from a phone or tablet. There is no password:
+port = 8800                      # do that only on a network you trust.
+
+[dmx]
+driver = "off"                   # "open" = plain FTDI USB cable, "pro" = Enttec DMX USB Pro or clone
+port = ""                        # /dev/serial/by-id/usb-FTDI_...  (not ttyUSB0: the dragon may take that name)
+
+[hue]
+bridge = ""                      # run `stage hue-pair <bridge ip>`, then paste what it prints
+key = ""
+
+[wled]
+host = ""                        # IP of the WLED controller on the TV's LED strip
+leds = 120
+
+[mqtt]
+host = ""                        # "localhost" with mosquitto on this PC
+prefix = "stage"                 # stage/go, stage/stop, stage/say, stage/state
+
+[infrared]
+host = ""                        # Broadlink RM4 Mini, from `stage ir-find`; then `stage ir-learn candles-red ...`
+
+[dragon]
+url = ""                         # "http://127.0.0.1:8765" with `[http] port = 8765` in the dragon's config.
+                                 # Same for dragon v1 and v2: the dragon's own config says which one it is.
+
+[voice]
+model = ""                       # "~/.local/share/dragonstage/vosk-model-small-fr-0.22"
+device = ""                      # microphone, from `arecord -L`; empty = default
+min_confidence = 0.8
+
+[twitch]
+client_id = ""                   # see README, then run `stage twitch-login`
+speak_reward = "Faire parler le dragon"   # the text typed with this reward is read by the dragon
+cooldown_s = 20                  # between two scenes triggered by viewers
+
+[sound]
+enabled = true
+volume = 0.8
+
+# ---- Lights ----
+# channels: one letter per DMX channel of the spot, in the order of its manual:
+#   r g b w = colours, d = dimmer, f = always full, 0 = always zero (strobe, programs...)
+# x, y: place on the plan in the scene builder (0..1).
+
+[[fixtures]]
+id = "gm"
+name = "Game master"
+output = "dmx"
+groups = ["spots"]
+address = 1
+channels = "drgb"
+x = 0.09
+y = 0.5
+
+[[fixtures]]
+id = "player-1"
+name = "Player 1"
+output = "dmx"
+groups = ["spots", "players"]
+address = 11
+channels = "drgb"
+x = 0.3
+y = 0.2
+
+[[fixtures]]
+id = "player-2"
+name = "Player 2"
+output = "dmx"
+groups = ["spots", "players"]
+address = 21
+channels = "drgb"
+x = 0.5
+y = 0.2
+
+[[fixtures]]
+id = "player-3"
+name = "Player 3"
+output = "dmx"
+groups = ["spots", "players"]
+address = 31
+channels = "drgb"
+x = 0.7
+y = 0.2
+
+[[fixtures]]
+id = "player-4"
+name = "Player 4"
+output = "dmx"
+groups = ["spots", "players"]
+address = 41
+channels = "drgb"
+x = 0.3
+y = 0.8
+
+[[fixtures]]
+id = "player-5"
+name = "Player 5"
+output = "dmx"
+groups = ["spots", "players"]
+address = 51
+channels = "drgb"
+x = 0.5
+y = 0.8
+
+[[fixtures]]
+id = "player-6"
+name = "Player 6"
+output = "dmx"
+groups = ["spots", "players"]
+address = 61
+channels = "drgb"
+x = 0.7
+y = 0.8
+
+[[fixtures]]
+id = "dragon-1"
+name = "Dragon, spot 1"
+output = "dmx"
+groups = ["spots", "dragon"]
+address = 71
+channels = "drgb"
+x = 0.91
+y = 0.38
+
+[[fixtures]]
+id = "dragon-2"
+name = "Dragon, spot 2"
+output = "dmx"
+groups = ["spots", "dragon"]
+address = 81
+channels = "drgb"
+x = 0.91
+y = 0.62
+
+[[fixtures]]
+id = "hue-1"
+name = "Hue 1"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.03
+y = 0.05
+
+[[fixtures]]
+id = "hue-2"
+name = "Hue 2"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.35
+y = 0.05
+
+[[fixtures]]
+id = "hue-3"
+name = "Hue 3"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.65
+y = 0.05
+
+[[fixtures]]
+id = "hue-4"
+name = "Hue 4"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.97
+y = 0.05
+
+[[fixtures]]
+id = "hue-5"
+name = "Hue 5"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.97
+y = 0.95
+
+[[fixtures]]
+id = "hue-6"
+name = "Hue 6"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.65
+y = 0.95
+
+[[fixtures]]
+id = "hue-7"
+name = "Hue 7"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.35
+y = 0.95
+
+[[fixtures]]
+id = "hue-8"
+name = "Hue 8"
+output = "hue"
+groups = ["room"]
+light = ""
+x = 0.03
+y = 0.95
+
+[[fixtures]]
+id = "strip-top"
+name = "TV strip, top"
+output = "wled"
+groups = ["strip"]
+start = 0
+count = 30
+x = 0.5
+y = 0.36
+
+[[fixtures]]
+id = "strip-right"
+name = "TV strip, right"
+output = "wled"
+groups = ["strip"]
+start = 30
+count = 30
+x = 0.68
+y = 0.5
+
+[[fixtures]]
+id = "strip-bottom"
+name = "TV strip, bottom"
+output = "wled"
+groups = ["strip"]
+start = 60
+count = 30
+x = 0.5
+y = 0.64
+
+[[fixtures]]
+id = "strip-left"
+name = "TV strip, left"
+output = "wled"
+groups = ["strip"]
+start = 90
+count = 30
+x = 0.32
+y = 0.5
+
+# ---- Smoke ----
+# max_on_s and min_off_s are safety limits applied whatever a scene or a viewer asks for.
+
+[[smoke]]
+id = "room"
+name = "Room smoke"
+output = "dmx"
+address = 101
+level = 255
+max_on_s = 5
+min_off_s = 20
+
+[[smoke]]
+id = "mist"
+name = "Table mist"
+output = "mqtt"                  # smart plug or ESP32 relay; this topic is for a Shelly plug (Gen2 or later)
+topic = "shelly-mist/command/switch:0"
+on = "on"
+off = "off"
+max_on_s = 30
+min_off_s = 5

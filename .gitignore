@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 dragon.toml
 *.trace.csv
+.pytest_cache/

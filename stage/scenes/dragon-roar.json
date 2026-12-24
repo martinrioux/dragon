@@ -1,0 +1,47 @@
+{
+  "name": "Dragon roar",
+  "kind": "moment",
+  "transition": 0.3,
+  "duration": 5,
+  "lights": {
+    "all": {
+      "color": "#ff2a00",
+      "level": 0.9
+    },
+    "dragon": {
+      "color": "#ffb347",
+      "level": 1
+    }
+  },
+  "effects": [
+    {
+      "type": "flicker",
+      "target": "all",
+      "color": "#ffffff",
+      "amount": 0.6,
+      "speed": 0.9
+    }
+  ],
+  "screens": {},
+  "sounds": [],
+  "smoke": [
+    {
+      "machine": "mist",
+      "delay": 0,
+      "on": 4,
+      "off": 0
+    }
+  ],
+  "infrared": [
+    "candles-on",
+    "candles-red"
+  ],
+  "dragon": "[roar]",
+  "triggers": {
+    "voice": [],
+    "twitch": [
+      "reward:Rugissement",
+      "raid"
+    ]
+  }
+}

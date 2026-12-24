@@ -1,0 +1,13 @@
+[Unit]
+Description=Dragon table: scenes, lights, smoke, sound
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=@ROOT@/stage
+ExecStart=@VENV@/bin/stage run
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

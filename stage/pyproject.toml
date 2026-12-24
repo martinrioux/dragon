@@ -1,0 +1,30 @@
+[project]
+name = "dragonstage"
+version = "0.1.0"
+description = "Scene builder and show control for a D&D table: DMX, Hue, WLED, smoke, screens, sound and the dragon"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "aiomqtt>=2.3",
+    "broadlink>=0.19",
+    "numpy",
+    "pygame>=2.1",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+voice = ["vosk>=0.3.45"]
+test = ["pytest"]
+
+[project.scripts]
+stage = "dragonstage.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dragonstage = ["web/*"]

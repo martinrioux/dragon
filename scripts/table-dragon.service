@@ -1,0 +1,17 @@
+[Unit]
+Description=Dragon table: the dragon (speech and motion)
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=@ROOT@/dragonvoice
+# optional, for ANTHROPIC_API_KEY=...
+EnvironmentFile=-%h/.config/dragon-table/env
+ExecStart=@VENV@/bin/dragon run
+# SIGINT is its clean stop
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

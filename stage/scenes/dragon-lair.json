@@ -1,0 +1,87 @@
+{
+  "name": "Dragon's lair",
+  "kind": "scene",
+  "transition": 5,
+  "lights": {
+    "all": {
+      "color": "#8f1405",
+      "level": 0.4
+    },
+    "strip": {
+      "color": "#ff3b00",
+      "level": 0.8
+    },
+    "gm": {
+      "color": "#ff2200",
+      "level": 0.6
+    },
+    "dragon": {
+      "color": "#ff5a1a",
+      "level": 0.9
+    }
+  },
+  "effects": [
+    {
+      "type": "breathe",
+      "target": "all",
+      "color": "#ff5a00",
+      "amount": 0.6,
+      "speed": 0.15
+    },
+    {
+      "type": "sparkle",
+      "target": "strip",
+      "color": "#ffc04d",
+      "amount": 0.7,
+      "speed": 0.5
+    }
+  ],
+  "screens": {
+    "tv": {
+      "color": "#2a0802",
+      "media": "",
+      "overlays": [
+        "embers",
+        "fog"
+      ]
+    },
+    "projector": {
+      "color": "#120300",
+      "media": "",
+      "overlays": [
+        "embers"
+      ]
+    }
+  },
+  "sounds": [
+    {
+      "file": "builtin:fire",
+      "volume": 0.4,
+      "loop": true
+    },
+    {
+      "file": "builtin:wind",
+      "volume": 0.3,
+      "loop": true
+    }
+  ],
+  "smoke": [
+    {
+      "machine": "mist",
+      "delay": 0,
+      "on": 10,
+      "off": 20
+    }
+  ],
+  "infrared": [
+    "candles-on",
+    "candles-red"
+  ],
+  "dragon": "[angry] Qui ose entrer dans mon antre? [roar]",
+  "triggers": {
+    "voice": [
+      "vous entrez dans l'antre du dragon"
+    ],
+    "twitch": []
+  }
+}

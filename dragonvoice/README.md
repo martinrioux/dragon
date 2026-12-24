@@ -13,14 +13,14 @@ text ──► [tags] parser ──► Piper TTS + sox "dragon" effects ──�
               mood / gestures / beats / gaze / blink ─────► Pose (same for every dragon)
                                                               │  robots/v1.py, robots/v2.py
                                                               ▼  50 frames/s over USB serial
-                                                  the dragon's controller (v1_hardware/firmware, v2_hardware/firmware)
+                                                  the dragon's controller (hardware/dragon_v1/firmware, hardware/dragon_v2/firmware)
 ```
 
 The PC does everything; the controller only clamps, speed-limits and drives the hardware.
 
 ## 1. Flash the dragon's controller
 
-See [`../v1_hardware/README.md`](../v1_hardware/README.md) (dragon v1) or [`../v2_hardware/README.md`](../v2_hardware/README.md) (dragon v2).
+See [`../hardware/dragon_v1/README.md`](../hardware/dragon_v1/README.md) (dragon v1) or [`../hardware/dragon_v2/README.md`](../hardware/dragon_v2/README.md) (dragon v2).
 
 ## 2. Install on the PC
 
@@ -118,6 +118,7 @@ curl -X POST localhost:8765/say   -d '{"text": "[curious] Qui est là?"}'
 curl -X POST localhost:8765/event -d '{"template": "follow", "user": "Bob"}'
 curl -X POST localhost:8765/ask   -d '{"user": "Bob", "text": "Tu craches du feu?"}'
 curl -X POST localhost:8765/act   -d '{"name": "laugh"}'
+curl -X POST localhost:8765/skip  -d '{}'          # stop talking, forget everything queued
 ```
 
 ## LLM

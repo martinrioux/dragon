@@ -115,8 +115,10 @@ class App:
                         app.ask(body.get("user", "quelqu'un"), body["text"])
                     elif self.path == "/act":
                         app.director.act(body["name"])
+                    elif self.path == "/skip":
+                        app.director.skip()
                     else:
-                        raise ValueError("unknown path; use /say /event /ask /act")
+                        raise ValueError("unknown path; use /say /event /ask /act /skip")
                     status, reply = 200, {"ok": True}
                 except (KeyError, ValueError, TypeError) as error:
                     status, reply = 400, {"ok": False, "error": f"{type(error).__name__}: {error}"}

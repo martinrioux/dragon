@@ -5,7 +5,7 @@ ROT_MOTOR, which ROLLS the head around its forward axis. At the end of the neck,
 form a differential pair: moving in opposite directions tilts the head up/down, moving
 together turns it left/right.
 
-Firmware: v1_hardware/firmware/dragon_esp32/dragon_esp32.ino. Protocol, one line per command:
+Firmware: hardware/dragon_v1/firmware/dragon_esp32/dragon_esp32.ino. Protocol, one line per command:
   P <rot> <sm1> <sm2> <jaw> <eyes>   0..1000 each
   C <r> <g> <b> <r> <g> <b>          eye colour, flame colour
   S <ms>                             smoke pump
@@ -24,7 +24,7 @@ def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
 
 class DragonV1(Robot):
     model = "v1"
-    firmware_hint = "v1_hardware/firmware/dragon_esp32"
+    firmware_hint = "hardware/dragon_v1/firmware/dragon_esp32"
     axes = {"turn": (-1, 1), "pitch": (-1, 1), "lean": (-1, 1), "jaw": (0, 1), "eyes": (0, 1)}
 
     def __init__(self, *args, **kwargs):

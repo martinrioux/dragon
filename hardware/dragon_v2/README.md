@@ -21,12 +21,15 @@ where the head points (`turn`, `pitch`, `lean`), the jaw, eye brightness, **eyel
 (`blink`) and gaze (`gaze_x`, `gaze_y`)** — the eyes move to a new target before the head
 catches up — plus mood changes. Dragon v1 ignores gaze; v2 will draw it on the OLEDs.
 
+`dragon -c dragon-v2.toml --dry-run run` already works with `[rig] model = "v2"`: voice, moods, Twitch and the scenes of
+[`stage`](../../stage/README.md), without a neck.
+
 Still to write once the hardware is known:
 
-- `../dragonvoice/src/dragonvoice/robots/v2.py`: head pose → tentacle actuator positions
+- `../../dragonvoice/src/dragonvoice/robots/v2.py`: head pose → tentacle actuator positions
   (constant-curvature kinematics), eye parameters for the OLEDs.
 - `firmware/`: the controller sketch (actuators, OLED eye drawing, jaw, smoke...).
-- a v2 model in `../simulator/`, to develop motion before the tentacle is built.
+- a v2 model in `../../simulator/`, to develop motion before the tentacle is built.
 
 ## Hardware details needed
 

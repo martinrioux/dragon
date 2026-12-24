@@ -1,0 +1,12 @@
+[Unit]
+Description=Dragon table: browser windows on the displays
+PartOf=graphical-session.target
+After=graphical-session.target table-stage.service
+
+[Service]
+ExecStart=@ROOT@/scripts/screens.sh
+# Chromium leaves the service's process group, so stopping needs this
+ExecStopPost=-/usr/bin/pkill -f user-data-dir=%h/.cache/table-
+
+[Install]
+WantedBy=graphical-session.target
